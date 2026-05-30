@@ -1,5 +1,5 @@
 document.getElementById("options-btn")?.addEventListener("click", () => {
-  chrome.runtime.openOptionsPage();
+  browser.runtime.openOptionsPage();
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const statusDot = document.getElementById("status-dot")!;
 
   try {
-    const [tab] = await chrome.tabs.query({
+    const [tab] = await browser.tabs.query({
       active: true,
       currentWindow: true,
     });
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    const response = await chrome.tabs.sendMessage(tab.id, { type: "PING" });
+    const response = await browser.tabs.sendMessage(tab.id, { type: "PING" });
 
     if ((response as { status: string })?.status === "ok") {
       statusText.textContent = "Connected";

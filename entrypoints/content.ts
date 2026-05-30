@@ -4,7 +4,7 @@ export default defineContentScript({
   main() {
     console.log("[AutoPilot] Content script loaded");
 
-    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       switch ((message as { type: string }).type) {
         case "PING":
           sendResponse({ status: "ok" });
