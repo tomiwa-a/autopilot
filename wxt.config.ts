@@ -5,7 +5,7 @@ export default defineConfig({
     name: "AutoPilot",
     version: "0.1.0",
     description: "AI job application assistant",
-    permissions: ["storage", "activeTab"],
+    permissions: ["storage", "activeTab", "contextMenus"],
     options_ui: {
       page: "options/index.html",
       open_in_tab: true,

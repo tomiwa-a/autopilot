@@ -1,14 +1,41 @@
 import { testApiKey, chatCompletion } from "../lib/deepseek";
 import { buildSystemPrompt, buildFormFillPrompt, buildCoverLetterPrompt, buildChatDraftPrompt } from "../lib/prompts";
 import { getApiKey, getActiveProfile, getDocuments } from "../lib/storage";
-import { Profile } from "../lib/profile-schema";
-import { UploadedDocument } from "../lib/documents-schema";
 
 export default defineBackground(() => {
   console.log("[AutoPilot] Background service worker started");
 
   browser.runtime.onInstalled.addListener((details) => {
     console.log("[AutoPilot] Extension installed:", details.reason);
+
+    if (details.reason === "install") {
+      browser.contextMenus.create({
+        id: "autopilot-fill",
+        title: "Fill with AutoPilot",
+        contexts: ["all"],
+      });
+
+      browser.contextMenus.create({
+        id: "autopilot-generate",
+        title: "Generate text with AutoPilot",
+        contexts: ["editable"],
+      });
+    }
+  });
+
+  browser.contextMenus.onClicked.addListener((info, tab) => {
+    if (!tab?.id) return;
+
+    if (info.menuItemId === "autopilot-fill") {
+      browser.tabs.sendMessage(tab.id, { type: "DETECT_FORM" }).catch(() => {});
+    }
+
+    if (info.menuItemId === "autopilot-generate" && info.selectionText) {
+      browser.tabs.sendMessage(tab.id, {
+        type: "GENERATE_SELECTION",
+        text: info.selectionText,
+      }).catch(() => {});
+    }
   });
 
   browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
