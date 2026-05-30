@@ -61,40 +61,40 @@
 - [x] Add "Test Connection" button to verify API key works
 
 ## Phase 6: Form Detection & Scraping
-- [ ] Scan DOM for `<input>`, `<textarea>`, `<select>` elements
-- [ ] Classify fields by type (text, email, phone, URL, date, textarea)
-- [ ] Extract field labels from `id`, `name`, `placeholder`, `aria-label`, adjacent labels
-- [ ] Build a field metadata object: `{ selector, label, type, value }`
-- [ ] Detect rich text editors (contenteditable divs, iframes)
-- [ ] Map common job application fields (firstName, lastName, email, phone, resume, coverLetter)
-- [ ] Identify the job description on the page (look for `description`, `about`, `role` sections)
-- [ ] Extract company name and job title from page meta/headings
+- [x] Scan DOM for `<input>`, `<textarea>`, `<select>` elements
+- [x] Classify fields by type (text, email, phone, URL, date, textarea)
+- [x] Extract field labels from `id`, `name`, `placeholder`, `aria-label`, adjacent labels
+- [x] Build a field metadata object: `{ selector, label, type, value }`
+- [x] Detect rich text editors (contenteditable divs, iframes)
+- [x] Map common job application fields (firstName, lastName, email, phone, resume, coverLetter)
+- [x] Identify the job description on the page (look for `description`, `about`, `role` sections)
+- [x] Extract company name and job title from page meta/headings
 - [ ] Handle Shadow DOM fields with recursive `shadowRoot` traversal
-- [ ] Build a "detected fields" preview in the widget popover
+- [x] Build a "detected fields" preview in the widget popover
 
 ## Phase 7: Form Filling Engine
-- [ ] Map static profile fields to detected form fields (name, email, phone, etc.)
-- [ ] Auto-fill static fields without AI call
-- [ ] Build "Fill Form" flow: scrape → bundle context → call API → inject
-- [ ] Inject text into `<input>` and `<textarea>` with proper value setting
-- [ ] Dispatch `input` and `change` events after injection (React/Vue fix)
-- [ ] Handle `contenteditable` divs with `innerText` + event dispatch
-- [ ] Handle `<select>` dropdowns by matching label text to options
-- [ ] Highlight injected fields with a colored border
+- [x] Map static profile fields to detected form fields (name, email, phone, etc.)
+- [x] Auto-fill static fields without AI call
+- [x] Build "Fill Form" flow: scrape → bundle context → call API → inject
+- [x] Inject text into `<input>` and `<textarea>` with proper value setting
+- [x] Dispatch `input` and `change` events after injection (React/Vue fix)
+- [x] Handle `contenteditable` divs with `innerText` + event dispatch
+- [x] Handle `<select>` dropdowns by matching label text to options
+- [x] Highlight injected fields with a colored border
 - [ ] Add "Regenerate" button next to AI-filled fields
 - [ ] Add "Clear All" button to reset form
 
 ## Phase 8: Widget UX Polish
-- [ ] Add "idle" state — widget dims/minimizes after inactivity
-- [ ] Show loading spinner during API calls
-- [ ] Display success/error toast notifications
-- [ ] Add keyboard shortcut (Cmd+Shift+F) to trigger fill
+- [x] Add "idle" state — widget dims/minimizes after inactivity
+- [x] Show loading spinner during API calls
+- [x] Display success/error toast notifications
+- [x] Add keyboard shortcut (Cmd+Shift+F) to trigger fill
 - [ ] Animate widget position to follow scroll
-- [ ] Remember widget position across page loads
+- [x] Remember widget position across page loads
 - [ ] Add theme toggle (light/dark mode)
-- [ ] Show detected job title + company in the popover
+- [x] Show detected job title + company in the popover
 - [ ] Add field-by-field fill option (fill just one field)
-- [ ] Right-click context menu integration ("Fill with AutoPilot")
+- [x] Right-click context menu integration ("Fill with AutoPilot")
 
 ## Phase 9: Error Handling & Edge Cases
 - [ ] Handle no API key — show setup prompt
