@@ -13,16 +13,16 @@
 - [x] Build extension and verify all scripts compile (28.93 kB)
 
 ## Phase 2: Floating Widget UI
-- [ ] Create floating widget div with absolute positioning
-- [ ] Attach widget to DOM from content script
-- [ ] Style widget as a small circular icon (CSS, no external deps)
-- [ ] Make widget draggable with mouse events
-- [ ] Add click handler that opens a mini popover/modal
-- [ ] Design popover with "Fill Form" button
-- [ ] Add smooth show/hide transitions
-- [ ] Ensure widget persists across page navigation (SPA support)
+- [x] Create floating widget div with absolute positioning
+- [x] Attach widget to DOM from content script
+- [x] Style widget as a small circular icon (CSS, no external deps)
+- [x] Make widget draggable with mouse events
+- [x] Add click handler that opens a mini popover/modal
+- [x] Design popover with "Fill Form" button
+- [x] Add smooth show/hide transitions
+- [x] Ensure widget persists across page navigation (SPA support)
 - [ ] Test widget on multiple sites (no layout breakage)
-- [ ] Add a close/minimize button to the popover
+- [x] Add a close/minimize button to the popover
 
 ## Phase 3: Profile Storage
 - [ ] Design profile JSON schema (name, email, phone, location, skills, work history)
