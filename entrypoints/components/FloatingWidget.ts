@@ -88,11 +88,16 @@ export class FloatingWidget {
         border-radius: 12px;
         box-shadow: 0 8px 32px rgba(0,0,0,0.18);
         z-index: 2147483647;
-        display: none;
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+        pointer-events: none;
         overflow: hidden;
+        transition: opacity 0.2s ease, transform 0.2s ease;
       }
       .ap-popover.open {
-        display: block;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
       }
       .ap-popover-header {
         display: flex;
