@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Profiles</h2>
+          <button id="add-profile-btn" title="New profile">+</button>
+        </div>
+        <ul id="profile-list" class="profile-list"></ul>
+        <div class="sidebar-actions">
+          <button id="import-btn" class="btn-ghost">Import JSON</button>
+          <button id="export-btn" class="btn-ghost">Export JSON</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="empty-state" class="empty-state">
+          <p>No profile selected.</p>
+          <p>Create one to get started.</p>
+        </div>
+
+        <form id="profile-form" class="form" style="display: none">
+          <div class="form-header">
+            <input
+              type="text"
+              id="profile-name"
+              class="profile-name-input"
+              placeholder="Profile name"
+              required
+            />
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Save</button>
+              <button type="button" id="clear-btn" class="btn-danger">Clear</button>
+              <button type="button" id="delete-btn" class="btn-danger">Delete</button>
+            </div>
+          </div>
+
+          <section class="form-section">
+            <h3>Personal Information</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="first_name">First name</label>
+                <input type="text" id="first_name" name="first_name" required />
+              </div>
+              <div class="field">
+                <label for="last_name">Last name</label>
+                <input type="text" id="last_name" name="last_name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" />
+              </div>
+              <div class="field">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" />
+              </div>
+              <div class="field">
+                <label for="github_url">GitHub URL</label>
+                <input type="url" id="github_url" name="github_url" />
+              </div>
+              <div class="field">
+                <label for="linkedin_url">LinkedIn URL</label>
+                <input type="url" id="linkedin_url" name="linkedin_url" />
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3>Skills</h3>
+            <div class="field">
+              <label for="skills_input">Core skills (comma-separated)</label>
+              <input
+                type="text"
+                id="skills_input"
+                placeholder="e.g. Go, React, PostgreSQL, Kafka"
+              />
+            </div>
+            <div id="skills-tags" class="tags"></div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-header">
+              <h3>Employment History</h3>
+              <button type="button" id="add-employment-btn" class="btn-ghost">+ Add</button>
+            </div>
+            <div id="employment-list" class="employment-list"></div>
+          </section>
+        </form>
+      </main>
+    </div>
+
+    <div id="confirm-dialog" class="dialog-overlay" style="display: none">
+      <div class="dialog">
+        <p id="confirm-message"></p>
+        <div class="dialog-actions">
+          <button id="confirm-cancel" class="btn-ghost">Cancel</button>
+          <button id="confirm-ok" class="btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="import-file" accept=".json" style="display: none" />
+
+    <script type="module" src="main.ts"></script>
+  </body>
+</html>

@@ -6,6 +6,10 @@ export default defineConfig({
     version: "0.1.0",
     description: "AI job application assistant",
     permissions: ["storage", "activeTab"],
+    options_ui: {
+      page: "options/index.html",
+      open_in_tab: true,
+    },
   },
   runner: {
     startUrls: ["http://localhost:3000/test-form.html"],
