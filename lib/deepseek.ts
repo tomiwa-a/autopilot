@@ -42,7 +42,7 @@ export async function chatCompletion(
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: options.model || "deepseek-chat",
+        model: options.model || "deepseek-v4-flash",
         messages,
         temperature: options.temperature ?? 0.7,
         max_tokens: options.max_tokens ?? 1024,
