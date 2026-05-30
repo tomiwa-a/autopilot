@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Application — Senior Software Engineer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #1a1a2e;
+      line-height: 1.6;
+      padding: 32px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .container { max-width: 720px; width: 100%; }
+    .job-header {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .job-header h1 { font-size: 22px; margin-bottom: 4px; }
+    .company { color: #666; font-size: 14px; margin-bottom: 16px; }
+    .job-description {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.7;
+    }
+    .job-description h2 {
+      font-size: 16px;
+      margin: 16px 0 8px;
+      color: #1a1a2e;
+    }
+    .job-description ul { padding-left: 20px; margin-bottom: 12px; }
+    .job-description li { margin-bottom: 4px; }
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .form-card h2 { font-size: 18px; margin-bottom: 20px; }
+    .field-group { margin-bottom: 16px; }
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #333;
+    }
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.15s;
+      background: #fff;
+    }
+    .field-group input:focus,
+    .field-group textarea:focus,
+    .field-group select:focus {
+      outline: none;
+      border-color: #1a1a2e;
+    }
+    .field-group textarea { resize: vertical; min-height: 100px; }
+    .field-row { display: flex; gap: 12px; }
+    .field-row .field-group { flex: 1; }
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { background: #2d2d4e; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="job-header">
+      <h1>Senior Software Engineer</h1>
+      <div class="company">Acme Corp · San Francisco, CA · Full-time</div>
+      <div class="job-description">
+        <h2>About the role</h2>
+        <p>We're looking for a Senior Software Engineer to join our platform team. You'll build and maintain distributed systems handling millions of requests per day.</p>
+        <h2>Requirements</h2>
+        <ul>
+          <li>5+ years of experience in backend engineering with Go or Python</li>
+          <li>Strong understanding of distributed systems, microservices, and event-driven architecture</li>
+          <li>Experience with PostgreSQL, Redis, and Kafka</li>
+          <li>Familiarity with Docker, Kubernetes, and CI/CD pipelines</li>
+          <li>Excellent communication and cross-team collaboration skills</li>
+        </ul>
+        <h2>Nice to have</h2>
+        <ul>
+          <li>Experience with GraphQL and gRPC</li>
+          <li>Contributions to open-source projects</li>
+          <li>Prior experience in fintech or high-compliance environments</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2>Apply for this position</h2>
+      <form id="application-form">
+        <div class="field-row">
+          <div class="field-group">
+            <label for="first_name">First name</label>
+            <input type="text" id="first_name" name="first_name" placeholder="Jane" required />
+          </div>
+          <div class="field-group">
+            <label for="last_name">Last name</label>
+            <input type="text" id="last_name" name="last_name" placeholder="Doe" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        </div>
+        <div class="field-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567" />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="linkedin_url">LinkedIn URL</label>
+            <input type="url" id="linkedin_url" name="linkedin_url" placeholder="https://linkedin.com/in/janedoe" />
+          </div>
+          <div class="field-group">
+            <label for="github_url">GitHub URL</label>
+            <input type="url" id="github_url" name="github_url" placeholder="https://github.com/janedoe" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="cover_letter">Cover letter (optional)</label>
+          <textarea id="cover_letter" name="cover_letter" placeholder="Tell us why you're a great fit..."></textarea>
+        </div>
+        <div class="field-group">
+          <label for="how_did_you_hear">How did you hear about this role?</label>
+          <select id="how_did_you_hear" name="how_did_you_hear">
+            <option value="">Select...</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="referral">Referral</option>
+            <option value="company_website">Company website</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Submit Application</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    document.getElementById("application-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Application submitted! (This is a test form)");
+    });
+  </script>
+</body>
+</html>

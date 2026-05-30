@@ -7,4 +7,12 @@ export default defineConfig({
     description: "AI job application assistant",
     permissions: ["storage", "activeTab"],
   },
+  runner: {
+    startUrls: ["http://localhost:3000/test-form.html"],
+  },
+  dev: {
+    server: {
+      port: 3000,
+    },
+  },
 });
