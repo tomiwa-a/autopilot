@@ -25,16 +25,16 @@
 - [x] Add a close/minimize button to the popover
 
 ## Phase 3: Profile Storage
-- [ ] Design profile JSON schema (name, email, phone, location, skills, work history)
-- [ ] Create popup options page with profile form fields
-- [ ] Save profile to `chrome.storage.local` on form submit
-- [ ] Load and populate profile fields on options page open
-- [ ] Add "Clear Profile" button with confirmation
-- [ ] Create a simple profile viewer/editor UI
-- [ ] Validate required fields before saving
-- [ ] Store multiple profiles (support switching personas)
-- [ ] Add export profile as JSON button
-- [ ] Add import profile from JSON button
+- [x] Design profile JSON schema (name, email, phone, location, skills, work history)
+- [x] Create popup options page with profile form fields
+- [x] Save profile to `chrome.storage.local` on form submit
+- [x] Load and populate profile fields on options page open
+- [x] Add "Clear Profile" button with confirmation
+- [x] Create a simple profile viewer/editor UI
+- [x] Validate required fields before saving
+- [x] Store multiple profiles (support switching personas)
+- [x] Add export profile as JSON button
+- [x] Add import profile from JSON button
 
 ## Phase 4: Resume / Context Upload
 - [ ] Add PDF file input to the options page
