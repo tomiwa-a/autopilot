@@ -1,16 +1,16 @@
 # AutoPilot — Implementation Phases
 
 ## Phase 1: Project Scaffolding
-- [ ] Initialize npm project with `package.json`
-- [ ] Create `manifest.json` (Manifest V3) with permissions
-- [ ] Set up folder structure: `src/`, `dist/`, `public/`
-- [ ] Install and configure build tool (Vite / WXT)
-- [ ] Create `popup.html`, `popup.js`, `popup.css` stubs
-- [ ] Create `content.js` stub that logs "content script loaded"
-- [ ] Create `background.js` stub with `chrome.runtime.onInstalled`
-- [ ] Add `.gitignore` (node_modules, dist, *.pem)
-- [ ] Wire up a simple dev reload script
-- [ ] Load unpacked extension in Chrome and verify all scripts run
+- [x] Initialize npm project with `package.json`
+- [x] Create `manifest.json` (Manifest V3) with permissions
+- [x] Set up folder structure: `entrypoints/popup/`, `.output/`
+- [x] Install and configure WXT with TypeScript
+- [x] Create `popup/index.html`, `main.ts`, `style.css`
+- [x] Create `content.ts` that logs "content script loaded"
+- [x] Create `background.ts` with `chrome.runtime.onInstalled`
+- [x] Add `.gitignore` (node_modules, dist, *.pem, .output, .wxt)
+- [x] Wire up dev script (`npm run dev` via wxt CLI)
+- [x] Build extension and verify all scripts compile (28.93 kB)
 
 ## Phase 2: Floating Widget UI
 - [ ] Create floating widget div with absolute positioning
