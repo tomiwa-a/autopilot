@@ -37,28 +37,28 @@
 - [x] Add import profile from JSON button
 
 ## Phase 4: Resume / Context Upload
-- [ ] Add PDF file input to the options page
-- [ ] Read PDF content using `pdfjs-dist` (bundled in extension)
-- [ ] Extract text content from uploaded PDF
-- [ ] Store extracted text in `chrome.storage.local`
-- [ ] Show uploaded file name and status in UI
-- [ ] Add "Remove Resume" button
-- [ ] Support multiple document uploads (resume + cover letter samples)
-- [ ] Chunk large documents for context window limits
-- [ ] Display character/word count of uploaded content
-- [ ] Store document metadata (upload date, filename, type)
+- [x] Add PDF file input to the options page
+- [x] Read PDF content using `pdfjs-dist` (bundled in extension)
+- [x] Extract text content from uploaded PDF
+- [x] Store extracted text in `chrome.storage.local`
+- [x] Show uploaded file name and status in UI
+- [x] Add "Remove Resume" button
+- [x] Support multiple document uploads (resume + cover letter samples)
+- [x] Chunk large documents for context window limits
+- [x] Display character/word count of uploaded content
+- [x] Store document metadata (upload date, filename, type)
 
 ## Phase 5: DeepSeek API Integration
-- [ ] Create API key input field in options page
-- [ ] Save API key to `chrome.storage.local`
-- [ ] Build `background.js` function to call DeepSeek chat completions
-- [ ] Handle HTTP errors, timeouts, and rate limits
-- [ ] Construct system prompt with profile + resume context
-- [ ] Create prompt template for form fill generation
-- [ ] Create prompt template for cover letter generation
-- [ ] Test API call manually with hardcoded context
+- [x] Create API key input field in options page
+- [x] Save API key to `chrome.storage.local`
+- [x] Build `background.js` function to call DeepSeek chat completions
+- [x] Handle HTTP errors, timeouts, and rate limits
+- [x] Construct system prompt with profile + resume context
+- [x] Create prompt template for form fill generation
+- [x] Create prompt template for cover letter generation
+- [x] Test API call manually with hardcoded context
 - [ ] Stream response back to content script (optional)
-- [ ] Add "Test Connection" button to verify API key works
+- [x] Add "Test Connection" button to verify API key works
 
 ## Phase 6: Form Detection & Scraping
 - [ ] Scan DOM for `<input>`, `<textarea>`, `<select>` elements
