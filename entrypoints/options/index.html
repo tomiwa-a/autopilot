@@ -96,6 +96,35 @@
             <div id="employment-list" class="employment-list"></div>
           </section>
         </form>
+
+        <section id="documents-section" class="form-section" style="display: none">
+          <h3>Documents & Context</h3>
+          <p class="section-desc">Upload resumes, cover letters, or other documents. The AI uses these to generate tailored responses.</p>
+
+          <div class="upload-area" id="upload-area">
+            <input type="file" id="doc-upload" accept=".pdf,.txt,.md" multiple style="display: none" />
+            <div class="upload-label">
+              <span class="upload-icon">📄</span>
+              <span>Drag & drop files here, or <button type="button" id="browse-btn" class="link-btn">browse</button></span>
+              <span class="upload-hint">PDF, TXT, or Markdown — multiple files supported</span>
+            </div>
+          </div>
+
+          <div id="documents-list" class="documents-list"></div>
+        </section>
+
+        <section id="api-section" class="form-section" style="display: none">
+          <h3>API Configuration</h3>
+          <div class="field">
+            <label for="api-key">DeepSeek API Key</label>
+            <div class="api-key-row">
+              <input type="password" id="api-key" placeholder="sk-..." />
+              <button type="button" id="toggle-key-visibility" class="btn-ghost">Show</button>
+              <button type="button" id="test-api-btn" class="btn-primary">Test Connection</button>
+            </div>
+          </div>
+          <div id="api-status" class="api-status"></div>
+        </section>
       </main>
     </div>
 

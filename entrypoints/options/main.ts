@@ -4,6 +4,8 @@ import {
   createEmptyProfile,
   createEmptyEmployment,
 } from "../../lib/profile-schema";
+import { UploadedDocument, createUploadedDocument } from "../../lib/documents-schema";
+import { extractTextFromPDF, isPDFFile, isTextFile } from "../../lib/pdf-extract";
 import {
   getProfileStore,
   saveProfile,
@@ -11,6 +13,11 @@ import {
   setActiveProfile,
   exportProfiles,
   importProfiles,
+  getDocuments,
+  saveDocument,
+  deleteDocument,
+  getApiKey,
+  saveApiKey,
 } from "../../lib/storage";
 
 let currentProfile: Profile | null = null;
@@ -26,6 +33,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
     if (profile) loadProfile(profile);
   }
+
+  initDocumentUpload();
+  initApiKey();
 
   document.getElementById("add-profile-btn")!.addEventListener("click", () => {
     const profile = createEmptyProfile("New Profile");
@@ -147,6 +157,8 @@ function loadProfile(profile: Profile) {
   currentProfile = profile;
   document.getElementById("empty-state")!.style.display = "none";
   document.getElementById("profile-form")!.style.display = "";
+  document.getElementById("documents-section")!.style.display = "";
+  document.getElementById("api-section")!.style.display = "";
 
   (document.getElementById("profile-name") as HTMLInputElement).value =
     profile.name;
@@ -345,4 +357,161 @@ function showToast(message: string) {
   toast.className = "toast";
   toast.textContent = message;
   document.body.appendChild(toast);
+}
+
+// --- Document Upload ---
+
+function initDocumentUpload() {
+  const uploadArea = document.getElementById("upload-area")!;
+  const fileInput = document.getElementById("doc-upload") as HTMLInputElement;
+  const browseBtn = document.getElementById("browse-btn")!;
+
+  browseBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+
+  uploadArea.addEventListener("click", () => fileInput.click());
+
+  uploadArea.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    uploadArea.classList.add("drag-over");
+  });
+
+  uploadArea.addEventListener("dragleave", () => {
+    uploadArea.classList.remove("drag-over");
+  });
+
+  uploadArea.addEventListener("drop", (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove("drag-over");
+    handleFiles(e.dataTransfer?.files);
+  });
+
+  fileInput.addEventListener("change", (e) => {
+    handleFiles((e.target as HTMLInputElement).files);
+    fileInput.value = "";
+  });
+
+  loadDocuments();
+}
+
+async function handleFiles(files: FileList | undefined | null) {
+  if (!files) return;
+
+  for (const file of Array.from(files)) {
+    let text = "";
+
+    if (isPDFFile(file)) {
+      const buffer = await file.arrayBuffer();
+      text = await extractTextFromPDF(buffer);
+    } else if (isTextFile(file)) {
+      text = await file.text();
+    } else {
+      showToast(`Unsupported file type: ${file.name}`);
+      continue;
+    }
+
+    if (!text.trim()) {
+      showToast(`No text content found in ${file.name}`);
+      continue;
+    }
+
+    const doc = createUploadedDocument(file.name, "other", text);
+    await saveDocument(doc);
+    showToast(`Uploaded ${file.name}`);
+  }
+
+  await loadDocuments();
+}
+
+async function loadDocuments() {
+  const docs = await getDocuments();
+  const container = document.getElementById("documents-list")!;
+  container.innerHTML = "";
+
+  for (const doc of docs) {
+    const card = document.createElement("div");
+    card.className = "doc-card";
+    card.innerHTML = `
+      <span class="doc-icon">📄</span>
+      <div class="doc-info">
+        <div class="doc-name">${doc.filename}</div>
+        <div class="doc-meta">
+          <span>${doc.word_count.toLocaleString()} words</span>
+          <span>${doc.char_count.toLocaleString()} chars</span>
+          <span>${doc.chunks.length} chunk${doc.chunks.length !== 1 ? "s" : ""}</span>
+        </div>
+      </div>
+      <div class="doc-actions">
+        <button type="button" class="btn-danger remove-doc" data-id="${doc.id}">Remove</button>
+      </div>
+    `;
+
+    card.querySelector(".remove-doc")!.addEventListener("click", async (e) => {
+      const id = (e.target as HTMLElement).dataset.id!;
+      await deleteDocument(id);
+      showToast("Document removed");
+      await loadDocuments();
+    });
+
+    container.appendChild(card);
+  }
+}
+
+// --- API Key ---
+
+function initApiKey() {
+  const keyInput = document.getElementById("api-key") as HTMLInputElement;
+  const toggleBtn = document.getElementById("toggle-key-visibility")!;
+  const testBtn = document.getElementById("test-api-btn")!;
+
+  getApiKey().then((key) => {
+    if (key) keyInput.value = key;
+  });
+
+  keyInput.addEventListener("change", async () => {
+    await saveApiKey(keyInput.value.trim());
+    showToast("API key saved");
+  });
+
+  toggleBtn.addEventListener("click", () => {
+    const isPassword = keyInput.type === "password";
+    keyInput.type = isPassword ? "text" : "password";
+    toggleBtn.textContent = isPassword ? "Hide" : "Show";
+  });
+
+  testBtn.addEventListener("click", async () => {
+    const key = keyInput.value.trim();
+    if (!key) {
+      showApiStatus("error", "Please enter an API key");
+      return;
+    }
+
+    showApiStatus("loading", "Testing connection...");
+    testBtn.disabled = true;
+
+    try {
+      const response = await browser.runtime.sendMessage({
+        type: "TEST_API_KEY",
+        apiKey: key,
+      });
+
+      if (response?.ok) {
+        showApiStatus("success", "Connection successful");
+      } else {
+        showApiStatus("error", response?.error || "Connection failed");
+      }
+    } catch {
+      showApiStatus("error", "Failed to reach API");
+    }
+
+    testBtn.disabled = false;
+  });
+}
+
+function showApiStatus(type: "success" | "error" | "loading", message: string) {
+  const el = document.getElementById("api-status")!;
+  el.className = `api-status ${type}`;
+  el.textContent = message;
 }

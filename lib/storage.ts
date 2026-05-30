@@ -1,10 +1,17 @@
 import { Profile, ProfileStore } from "./profile-schema";
+import { UploadedDocument, DocumentStore } from "./documents-schema";
 
 const STORAGE_KEY = "autopilot_profiles";
+const DOCS_KEY = "autopilot_documents";
+const API_KEY_KEY = "autopilot_api_key";
 
 const DEFAULT_STORE: ProfileStore = {
   profiles: [],
   active_profile_id: null,
+};
+
+const DEFAULT_DOC_STORE: DocumentStore = {
+  documents: [],
 };
 
 export async function getProfileStore(): Promise<ProfileStore> {
@@ -82,4 +89,44 @@ export async function importProfiles(json: string): Promise<{ count: number }> {
 
   await saveProfileStore(store);
   return { count: data.profiles.length };
+}
+
+// --- Document Storage ---
+
+export async function getDocumentStore(): Promise<DocumentStore> {
+  const result = await browser.storage.local.get(DOCS_KEY);
+  return (result[DOCS_KEY] as DocumentStore) || DEFAULT_DOC_STORE;
+}
+
+export async function saveDocument(doc: UploadedDocument): Promise<void> {
+  const store = await getDocumentStore();
+  const idx = store.documents.findIndex((d) => d.id === doc.id);
+  if (idx >= 0) {
+    store.documents[idx] = doc;
+  } else {
+    store.documents.push(doc);
+  }
+  await browser.storage.local.set({ [DOCS_KEY]: store });
+}
+
+export async function deleteDocument(id: string): Promise<void> {
+  const store = await getDocumentStore();
+  store.documents = store.documents.filter((d) => d.id !== id);
+  await browser.storage.local.set({ [DOCS_KEY]: store });
+}
+
+export async function getDocuments(): Promise<UploadedDocument[]> {
+  const store = await getDocumentStore();
+  return store.documents;
+}
+
+// --- API Key Storage ---
+
+export async function getApiKey(): Promise<string> {
+  const result = await browser.storage.local.get(API_KEY_KEY);
+  return (result[API_KEY_KEY] as string) || "";
+}
+
+export async function saveApiKey(key: string): Promise<void> {
+  await browser.storage.local.set({ [API_KEY_KEY]: key });
 }
