@@ -14,6 +14,40 @@ export interface DetectedForm {
   companyName: string;
 }
 
+function isFormElement(el: Element): el is HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement {
+  const tag = el.tagName.toLowerCase();
+  return tag === "input" || tag === "textarea" || tag === "select";
+}
+
+function walkShadowDom(root: Element | ShadowRoot, callback: (el: Element) => void): void {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+  let node = walker.nextNode();
+  while (node) {
+    const el = node as Element;
+    callback(el);
+    if (el.shadowRoot) {
+      walkShadowDom(el.shadowRoot, callback);
+    }
+    node = walker.nextNode();
+  }
+}
+
+function collectFormElements(): HTMLElement[] {
+  const elements: HTMLElement[] = [];
+  const seen = new Set<HTMLElement>();
+
+  walkShadowDom(document.body, (el) => {
+    if (seen.has(el)) return;
+
+    if (isFormElement(el) || el.getAttribute("contenteditable") === "true") {
+      seen.add(el);
+      elements.push(el as HTMLElement);
+    }
+  });
+
+  return elements;
+}
+
 function generateSelector(el: HTMLElement): string {
   if (el.id) return `#${CSS.escape(el.id)}`;
   if (el.getAttribute("name"))
@@ -113,17 +147,14 @@ function extractCompanyName(): string {
 }
 
 export function detectForm(): DetectedForm {
-  const elements = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
-    "input, textarea, select, [contenteditable='true']"
-  );
+  const elements = collectFormElements();
 
   const fields: DetectedField[] = [];
   const seen = new Set<string>();
 
-  for (const el of elements) {
-    const htmlEl = el as HTMLElement;
-    if (htmlEl.offsetParent === null && !el.closest("[open], details[open]")) continue;
-    if (el.closest("#autopilot-widget-host")) continue;
+  for (const htmlEl of elements) {
+    if (htmlEl.offsetParent === null && !htmlEl.closest("[open], details[open]")) continue;
+    if (htmlEl.closest("#autopilot-widget-host")) continue;
 
     const selector = generateSelector(htmlEl);
     if (seen.has(selector)) continue;
@@ -131,8 +162,8 @@ export function detectForm(): DetectedForm {
 
     const label = getFieldLabel(htmlEl);
     const type = classifyFieldType(htmlEl);
-    const name = el.getAttribute("name") || "";
-    const placeholder = el.getAttribute("placeholder") || "";
+    const name = htmlEl.getAttribute("name") || "";
+    const placeholder = htmlEl.getAttribute("placeholder") || "";
 
     fields.push({
       selector,
