@@ -1,9 +1,11 @@
-import * as pdfjsLib from "pdfjs-dist";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = "";
+import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf";
 
 export async function extractTextFromPDF(buffer: ArrayBuffer): Promise<string> {
-  const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+  const pdf = await pdfjsLib.getDocument({
+    data: buffer,
+    useSystemFonts: true,
+  }).promise;
+
   const pages: string[] = [];
 
   for (let i = 1; i <= pdf.numPages; i++) {
