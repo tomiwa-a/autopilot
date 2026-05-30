@@ -385,11 +385,15 @@ function initDocumentUpload() {
   uploadArea.addEventListener("drop", (e) => {
     e.preventDefault();
     uploadArea.classList.remove("drag-over");
-    handleFiles(e.dataTransfer?.files);
+    handleFiles(e.dataTransfer?.files).catch((err) => {
+      console.error("[AutoPilot] Drop handler error:", err);
+    });
   });
 
   fileInput.addEventListener("change", (e) => {
-    handleFiles((e.target as HTMLInputElement).files);
+    handleFiles((e.target as HTMLInputElement).files).catch((err) => {
+      console.error("[AutoPilot] File input error:", err);
+    });
     fileInput.value = "";
   });
 
@@ -402,13 +406,19 @@ async function handleFiles(files: FileList | undefined | null) {
   for (const file of Array.from(files)) {
     let text = "";
 
-    if (isPDFFile(file)) {
-      const buffer = await file.arrayBuffer();
-      text = await extractTextFromPDF(buffer);
-    } else if (isTextFile(file)) {
-      text = await file.text();
-    } else {
-      showToast(`Unsupported file type: ${file.name}`);
+    try {
+      if (isPDFFile(file)) {
+        const buffer = await file.arrayBuffer();
+        text = await extractTextFromPDF(buffer);
+      } else if (isTextFile(file)) {
+        text = await file.text();
+      } else {
+        showToast(`Unsupported file type: ${file.name}`);
+        continue;
+      }
+    } catch (err) {
+      console.error("[AutoPilot] File extraction failed:", err);
+      showToast(`Failed to read ${file.name}: ${err instanceof Error ? err.message : "Unknown error"}`);
       continue;
     }
 
