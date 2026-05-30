@@ -1,7 +1,7 @@
 node_modules/
 dist/
 .output/
-.wxt/
+# .wxt/ is committed — WXT generates type declarations there
 *.zip
 *.pem
 .DS_Store
