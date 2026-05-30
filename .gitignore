@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.output/
+.wxt/
+*.zip
+*.pem
+.DS_Store
