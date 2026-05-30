@@ -10,12 +10,37 @@ export default defineContentScript({
 
     let widget: FloatingWidget | null = null;
     let idleTimeout: ReturnType<typeof setTimeout> | null = null;
+    let formObserver: MutationObserver | null = null;
+    let lastFieldCount = 0;
 
     function mountWidget() {
       if (widget) return;
       widget = new FloatingWidget(() => handleFill());
       detectAndUpdateUI();
       resetIdleTimer();
+      startFormWatcher();
+    }
+
+    function startFormWatcher() {
+      if (formObserver) return;
+
+      formObserver = new MutationObserver(() => {
+        const form = detectForm();
+        if (form.fields.length !== lastFieldCount) {
+          lastFieldCount = form.fields.length;
+          detectAndUpdateUI();
+        }
+      });
+
+      formObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+
+      setTimeout(() => {
+        formObserver?.disconnect();
+        formObserver = null;
+      }, 60000);
     }
 
     function resetIdleTimer() {
