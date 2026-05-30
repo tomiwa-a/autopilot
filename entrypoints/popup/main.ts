@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  document.getElementById("settings-btn")!.addEventListener("click", () => {
+    browser.runtime.openOptionsPage();
+  });
+
   const statusText = document.getElementById("status-text")!;
   const statusDot = document.getElementById("status-dot")!;
   const urlDisplay = document.getElementById("page-url")!;
