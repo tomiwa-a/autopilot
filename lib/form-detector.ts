@@ -5,9 +5,6 @@ export interface DetectedField {
   type: string;
   name: string;
   placeholder: string;
-  value: string;
-  isStatic: boolean;
-  staticKey?: string;
 }
 
 export interface DetectedForm {
@@ -16,34 +13,6 @@ export interface DetectedForm {
   jobTitle: string;
   companyName: string;
 }
-
-const STATIC_FIELD_MAP: Record<string, string> = {
-  first_name: "first_name",
-  firstname: "first_name",
-  "first-name": "first_name",
-  last_name: "last_name",
-  lastname: "last_name",
-  "last-name": "last_name",
-  surname: "last_name",
-  email: "email",
-  "e-mail": "email",
-  mail: "email",
-  phone: "phone",
-  telephone: "phone",
-  tel: "phone",
-  mobile: "phone",
-  location: "location",
-  city: "location",
-  address: "location",
-  github: "github_url",
-  github_url: "github_url",
-  "github-url": "github_url",
-  linkedin: "linkedin_url",
-  linkedin_url: "linkedin_url",
-  "linkedin-url": "linkedin_url",
-  portfolio: "github_url",
-  website: "github_url",
-};
 
 function generateSelector(el: HTMLElement): string {
   if (el.id) return `#${CSS.escape(el.id)}`;
@@ -86,14 +55,6 @@ function classifyFieldType(el: HTMLElement): string {
   if (tag === "input") return (el.getAttribute("type") || "text").toLowerCase();
   if (el.getAttribute("contenteditable") === "true") return "contenteditable";
   return "text";
-}
-
-function mapStaticKey(label: string, name: string): string | undefined {
-  const normalised = (label + " " + name).toLowerCase().replace(/[^a-z0-9]+/g, "_");
-  for (const [key, value] of Object.entries(STATIC_FIELD_MAP)) {
-    if (normalised.includes(key)) return value;
-  }
-  return undefined;
 }
 
 function extractJobDescription(): string {
@@ -172,9 +133,6 @@ export function detectForm(): DetectedForm {
     const type = classifyFieldType(htmlEl);
     const name = el.getAttribute("name") || "";
     const placeholder = el.getAttribute("placeholder") || "";
-    const value = "value" in el ? (el.value || "") : htmlEl.textContent || "";
-
-    const staticKey = mapStaticKey(label, name);
 
     fields.push({
       selector,
@@ -183,9 +141,6 @@ export function detectForm(): DetectedForm {
       type,
       name,
       placeholder,
-      value,
-      isStatic: !!staticKey,
-      staticKey,
     });
   }
 

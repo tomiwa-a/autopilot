@@ -1,6 +1,6 @@
 import { FloatingWidget } from "./components/FloatingWidget";
 import { detectForm } from "../lib/form-detector";
-import { injectFieldValue, highlightField, mapProfileToField } from "../lib/form-filler";
+import { injectFieldValue, highlightField } from "../lib/form-filler";
 
 export default defineContentScript({
   matches: ["<all_urls>"],
@@ -59,47 +59,24 @@ export default defineContentScript({
       let filledCount = 0;
 
       for (const field of form.fields) {
-        if (field.isStatic) {
-          try {
-            const profileResult = await browser.storage.local.get("autopilot_profiles");
-            const store = profileResult["autopilot_profiles"];
-            if (store?.profiles && store?.active_profile_id) {
-              const profile = store.profiles.find(
-                (p: { id: string }) => p.id === store.active_profile_id,
-              );
-              if (profile) {
-                const value = mapProfileToField(field, profile);
-                if (value) {
-                  injectFieldValue(field, value);
-                  highlightField(field, "#F97316");
-                  filledCount++;
-                  continue;
-                }
-              }
-            }
-          } catch {}
-        }
+        try {
+          const response = await browser.runtime.sendMessage({
+            type: "GENERATE_FORM_FILL",
+            apiKey,
+            jobDescription: form.jobDescription,
+            fieldLabel: field.label || field.name || field.placeholder || field.type,
+            fieldType: field.type,
+          });
 
-        if (field.type === "textarea" || (!field.isStatic && field.type === "text")) {
-          try {
-            const response = await browser.runtime.sendMessage({
-              type: "GENERATE_FORM_FILL",
-              apiKey,
-              jobDescription: form.jobDescription,
-              fieldLabel: field.label || field.name || field.placeholder,
-              fieldType: field.type,
-            });
-
-            if (response?.content) {
-              injectFieldValue(field, response.content);
-              highlightField(field, "#22c55e");
-              filledCount++;
-            } else if (response?.error) {
-              console.warn(`[AutoPilot] Failed to fill "${field.label}":`, response.error);
-            }
-          } catch (err) {
-            console.warn(`[AutoPilot] Error filling "${field.label}":`, err);
+          if (response?.content) {
+            injectFieldValue(field, response.content);
+            highlightField(field, "#22c55e");
+            filledCount++;
+          } else if (response?.error) {
+            console.warn(`[AutoPilot] Failed to fill "${field.label}":`, response.error);
           }
+        } catch (err) {
+          console.warn(`[AutoPilot] Error filling "${field.label}":`, err);
         }
       }
 

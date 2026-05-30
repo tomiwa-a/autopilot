@@ -1,5 +1,4 @@
 import { DetectedField } from "./form-detector";
-import { Profile } from "./profile-schema";
 
 export function injectFieldValue(field: DetectedField, value: string): void {
   const el = field.element;
@@ -79,32 +78,4 @@ export function highlightField(field: DetectedField, color: string = "#F97316"):
     (el as HTMLElement).style.outline = "";
     (el as HTMLElement).style.outlineOffset = "";
   }, 3000);
-}
-
-export function mapProfileToField(
-  field: DetectedField,
-  profile: Profile,
-): string | null {
-  if (!field.isStatic || !field.staticKey) return null;
-
-  const key = field.staticKey;
-
-  switch (key) {
-    case "first_name":
-      return profile.personal.first_name;
-    case "last_name":
-      return profile.personal.last_name;
-    case "email":
-      return profile.personal.email;
-    case "phone":
-      return profile.personal.phone;
-    case "location":
-      return profile.personal.location;
-    case "github_url":
-      return profile.personal.github_url;
-    case "linkedin_url":
-      return profile.personal.linkedin_url;
-    default:
-      return null;
-  }
 }
