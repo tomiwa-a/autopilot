@@ -1,12 +1,13 @@
 import { FloatingWidget } from "./components/FloatingWidget";
 import { detectForm } from "../lib/form-detector";
 import { injectFieldValue, highlightField } from "../lib/form-filler";
+import { debug, detectCaptcha, isFieldEditable } from "../lib/utils";
 
 export default defineContentScript({
   matches: ["<all_urls>"],
   runAt: "document_end",
   main() {
-    console.log("[AutoPilot] Content script loaded");
+    debug("Content script loaded on", window.location.href);
 
     let widget: FloatingWidget | null = null;
     let idleTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -28,6 +29,7 @@ export default defineContentScript({
         const form = detectForm();
         if (form.fields.length !== lastFieldCount) {
           lastFieldCount = form.fields.length;
+          debug("DOM mutation detected, fields:", form.fields.length);
           detectAndUpdateUI();
         }
       });
@@ -56,15 +58,15 @@ export default defineContentScript({
       const form = detectForm();
       widget.setJobInfo(form.jobTitle, form.companyName);
       widget.setFieldCount(form.fields.length);
+      debug("Detected fields:", form.fields.length, "Job:", form.jobTitle);
     }
 
     async function handleFill() {
       if (!widget) return;
       resetIdleTimer();
 
-      const form = detectForm();
-      if (form.fields.length === 0) {
-        widget.showToast("No form fields detected on this page", "error");
+      if (detectCaptcha()) {
+        widget.showToast("CAPTCHA detected — please solve it first", "error");
         return;
       }
 
@@ -79,12 +81,40 @@ export default defineContentScript({
         return;
       }
 
+      let hasProfile = false;
+      try {
+        const result = await browser.storage.local.get("autopilot_profiles");
+        const store = result["autopilot_profiles"];
+        hasProfile = store?.profiles?.length > 0 && !!store?.active_profile_id;
+      } catch {}
+
+      if (!hasProfile) {
+        widget.showToast("Create a profile in Settings first", "error");
+        return;
+      }
+
+      const form = detectForm();
+      if (form.fields.length === 0) {
+        widget.showToast("No form fields detected on this page", "error");
+        return;
+      }
+
+      const editableFields = form.fields.filter(isFieldEditable);
+      if (editableFields.length === 0) {
+        widget.showToast("All fields are disabled or read-only", "error");
+        return;
+      }
+
+      debug("Filling", editableFields.length, "editable fields");
+
       widget.setLoading(true);
 
       let filledCount = 0;
+      let failedCount = 0;
 
-      for (const field of form.fields) {
+      for (const field of editableFields) {
         try {
+          debug("Filling field:", field.label || field.name || field.type);
           const response = await browser.runtime.sendMessage({
             type: "GENERATE_FORM_FILL",
             apiKey,
@@ -97,10 +127,13 @@ export default defineContentScript({
             injectFieldValue(field, response.content);
             highlightField(field, "#22c55e");
             filledCount++;
+            debug("Filled:", field.label, "→", response.content.slice(0, 50));
           } else if (response?.error) {
+            failedCount++;
             console.warn(`[AutoPilot] Failed to fill "${field.label}":`, response.error);
           }
         } catch (err) {
+          failedCount++;
           console.warn(`[AutoPilot] Error filling "${field.label}":`, err);
         }
       }
@@ -108,11 +141,15 @@ export default defineContentScript({
       widget.setLoading(false);
 
       if (filledCount > 0) {
-        widget.showToast(`Filled ${filledCount} field${filledCount !== 1 ? "s" : ""}`, "success");
+        const msg = failedCount > 0
+          ? `Filled ${filledCount} field${filledCount !== 1 ? "s" : ""} (${failedCount} failed)`
+          : `Filled ${filledCount} field${filledCount !== 1 ? "s" : ""}`;
+        widget.showToast(msg, "success");
       } else {
         widget.showToast("Could not fill any fields", "error");
       }
 
+      debug("Done:", filledCount, "filled,", failedCount, "failed");
       detectAndUpdateUI();
     }
 
@@ -125,6 +162,10 @@ export default defineContentScript({
           break;
         case "DETECT_FORM":
           detectAndUpdateUI();
+          sendResponse({ status: "ok" });
+          break;
+        case "TOGGLE_DEBUG":
+          debug("Debug mode toggled");
           sendResponse({ status: "ok" });
           break;
         default:

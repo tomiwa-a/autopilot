@@ -10,6 +10,7 @@
     "postinstall": "wxt prepare"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "wxt": "^0.19.0"
   },
   "dependencies": {

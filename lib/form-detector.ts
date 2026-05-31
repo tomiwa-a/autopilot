@@ -45,6 +45,27 @@ function collectFormElements(): HTMLElement[] {
     }
   });
 
+  try {
+    const iframes = document.querySelectorAll("iframe");
+    for (const iframe of iframes) {
+      try {
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!iframeDoc) continue;
+
+        walkShadowDom(iframeDoc.body, (el) => {
+          if (seen.has(el)) return;
+
+          if (isFormElement(el) || el.getAttribute("contenteditable") === "true") {
+            seen.add(el);
+            elements.push(el as HTMLElement);
+          }
+        });
+      } catch {
+        // Cross-origin iframe, can't access
+      }
+    }
+  } catch {}
+
   return elements;
 }
 
