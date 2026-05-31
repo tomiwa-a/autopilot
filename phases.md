@@ -97,25 +97,25 @@
 - [x] Right-click context menu integration ("Fill with AutoPilot")
 
 ## Phase 9: Error Handling & Edge Cases
-- [ ] Handle no API key — show setup prompt
-- [ ] Handle no profile — prompt user to create one
-- [ ] Handle API errors with user-friendly messages
-- [ ] Handle rate limiting with retry backoff
-- [ ] Handle very long job descriptions (truncate with summary)
-- [ ] Handle iframes — detect and attempt cross-frame messaging
-- [ ] Handle dynamically loaded forms (watch DOM mutations)
-- [ ] Handle CAPTCHA detection — warn user
-- [ ] Handle disabled inputs and read-only fields gracefully
-- [ ] Add debug mode that logs all actions to console
+- [x] Handle no API key — show setup prompt
+- [x] Handle no profile — prompt user to create one
+- [x] Handle API errors with user-friendly messages
+- [x] Handle rate limiting with retry backoff
+- [x] Handle very long job descriptions (truncate with summary)
+- [x] Handle iframes — detect and attempt cross-frame messaging
+- [x] Handle dynamically loaded forms (watch DOM mutations)
+- [x] Handle CAPTCHA detection — warn user
+- [x] Handle disabled inputs and read-only fields gracefully
+- [x] Add debug mode that logs all actions to console
 
 ## Phase 10: Polish & Distribution Prep
-- [ ] Write comprehensive README with screenshots
+- [x] Write comprehensive README with screenshots
 - [ ] Create demo GIF showing the fill flow
-- [ ] Add privacy policy explaining zero telemetry
-- [ ] Minify and tree-shake production build
-- [ ] Generate extension icons (16, 32, 48, 128, 256)
+- [x] Add privacy policy explaining zero telemetry
+- [x] Minify and tree-shake production build
+- [x] Generate extension icons (16, 32, 48, 128, 256)
 - [ ] Create Chrome Web Store listing assets
-- [ ] Set up CI/CD with GitHub Actions for build + lint
+- [x] Set up CI/CD with GitHub Actions for build + lint
 - [ ] Run security audit of permissions and API calls
 - [ ] Write user guide / onboarding flow
 - [ ] Tag v1.0.0 release
